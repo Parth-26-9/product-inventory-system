@@ -1,94 +1,93 @@
-# Product Inventory System (MERN)
+# Product Inventory System
 
-A basic product inventory app: add products, list them with pagination,
-search by name, and filter by categories. Built to demonstrate clean,
-modular MERN architecture.
+A small MERN app to manage products — add products, list them with pagination,
+search by name, and filter by category. It's split into a `backend` (Node/Express +
+MongoDB) and a `frontend` (React + Vite).
 
-## Tech choices (and why)
+## Backend architecture
 
-| Choice | Why |
-| --- | --- |
-| **Express + Mongoose** | Standard, well-understood MERN backend. |
-| **ES Modules** (`"type": "module"`) | Modern syntax; consistent with the React frontend. |
-| **Layered architecture** (routes → controller → service → repository) | Each layer has ONE job → easy to test, change, and scale. |
-| **express-validator** | Declarative, middleware-based server-side validation. |
-| **helmet + cors + express-rate-limit** | Baseline API security. |
-| **React + Vite** | Fast dev server + build. (CRA is deprecated.) |
-| **axios** (single client + interceptor) | One place for base URL + error handling. |
-| **CSS Modules** | Locally-scoped styles, no class-name clashes. |
-
-## Architecture
-
-### Backend — layered, one responsibility per layer
+The backend is layered so each file has one job: a request goes
+`route → controller → service → repository → MongoDB`. Everything is grouped by
+feature under `modules`.
 
 ```
-request → route → [validation] → controller → service → repository → MongoDB
-                                     (HTTP)     (logic)    (queries)
+backend/
+├── server.js                 # starts the server (connects DB, then listens)
+└── src/
+    ├── app.js                # express app + middleware
+    ├── config/
+    │   ├── db.js             # mongoose connection
+    │   └── env.js            # loads and validates env vars
+    ├── middlewares/
+    │   ├── errorHandler.js   # central error handler
+    │   ├── notFound.js       # 404 handler
+    │   ├── rateLimiter.js    # request throttling
+    │   └── validate.js       # runs express-validator rules
+    ├── modules/
+    │   ├── category/         # model, repository, service, controller, routes, validation
+    │   └── product/          # model, repository, service, controller, routes, validation
+    ├── routes/
+    │   └── index.js          # mounts all module routes
+    ├── seeders/
+    │   └── category.seeder.js
+    └── utils/
+        ├── ApiError.js
+        ├── ApiResponse.js
+        └── asyncHandler.js
 ```
 
-- **routes** — map URL + method to a controller; attach validation.
-- **controller** — read req, call service, send response. No logic.
-- **service** — business rules (e.g. "name must be unique").
-- **repository** — all Mongoose queries. Swappable data layer.
+## Frontend architecture
 
-Folder layout (`backend/src`):
-
-```
-config/       env.js, db.js
-middlewares/  errorHandler, notFound, rateLimiter, validate
-utils/        ApiError, ApiResponse, asyncHandler
-routes/       index.js  (mounts module routers at root)
-modules/
-  product/    model, repository, service, controller, routes, validation
-  category/   model, repository, service, controller, routes
-seeders/      category.seeder.js
-```
-
-### Frontend — modular, component-per-folder
-
-Each component owns a folder; its styles and logic live beside it:
+Every component lives in its own folder with its view (`.jsx`), its logic
+(`use*.js` hook), and its styles (`.module.css`). Reusable pieces live under
+`components/common`, and all API calls go through one axios client in `api`.
 
 ```
-components/
-  common/            reusable UI (Button, Input, MultiSelect, Pagination, Tag)
-    Button/
-      Button.jsx
-      Button.module.css
-      index.js
-  ProductForm/
-    ProductForm.jsx
-    ProductForm.module.css
-    useProductForm.js     <- co-located logic hook
-  ProductList/
-    ProductList.jsx
-    ProductList.module.css
-    useProductList.js
-api/       axiosClient.js + one file per resource
-pages/     ProductsPage/  (composes components)
+frontend/
+└── src/
+    ├── main.jsx              # entry point
+    ├── App.jsx
+    ├── index.css / App.css
+    ├── api/
+    │   ├── axiosClient.js    # shared axios instance
+    │   ├── productApi.js
+    │   └── categoryApi.js
+    ├── hooks/
+    │   └── useCategories.js
+    ├── pages/
+    │   └── ProductsPage/     # composes the form + list
+    └── components/
+        ├── common/           # reusable UI
+        │   ├── Button/
+        │   ├── Input/
+        │   ├── MultiSelect/  # includes its own useMultiSelect hook
+        │   ├── Pagination/
+        │   └── Tag/
+        ├── ProductForm/      # ProductForm.jsx + useProductForm.js + styles
+        └── ProductList/      # ProductList.jsx + useProductList.js + styles
 ```
 
-Rule of thumb: **presentation in `.jsx`, logic in a co-located `use*.js`
-hook, styles in a co-located `.module.css`.** Reuse `common/` everywhere.
+## How to run
 
-## Getting started
+You'll need Node.js 18+ and MongoDB running locally.
 
-### Prerequisites
-- Node.js 18+
-- MongoDB running locally (or a connection string)
+**Backend**
 
-### Backend
 ```bash
 cd backend
-cp .env.example .env      # then edit values
+cp .env.example .env      # adjust values if needed
 npm install
-npm run seed              # seed categories (after Task 3)
-npm run dev               # starts on http://localhost:5000
+npm run seed              # adds the starter categories
+npm run dev               # runs on http://localhost:5000
 ```
 
-### Frontend
+**Frontend**
+
 ```bash
 cd frontend
 cp .env.example .env
 npm install
-npm run dev               # starts on http://localhost:5173
+npm run dev               # runs on http://localhost:5173
 ```
+
+Then open the frontend URL in your browser.
