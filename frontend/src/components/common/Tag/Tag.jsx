@@ -1,9 +1,5 @@
-// ------------------------------------------------------------------
-// Reusable Tag / bubble — used to render each category on a product
-// row in the listing.
-//
-// TODO (Task 10): implement a small pill. Props idea: { children }.
-// ------------------------------------------------------------------
-const Tag = () => null;
+import styles from './Tag.module.css';
+
+const Tag = ({ children }) => <span className={styles.tag}>{children}</span>;
 
 export default Tag;

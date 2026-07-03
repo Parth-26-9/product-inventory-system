@@ -8,7 +8,7 @@ export const findManyPaginated = async ({ match = {}, skip = 0, limit = 10 }) =>
   const [items, total] = await Promise.all([
     Product.aggregate([
       { $match: match },
-      { $sort: { createdAt: -1 } }, 
+      { $sort: { createdAt: -1 } },
       { $skip: skip },
       { $limit: limit },
       {

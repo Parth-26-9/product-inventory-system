@@ -1,0 +1,74 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.control {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.placeholder {
+  color: var(--muted);
+}
+
+.caret {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.option {
+  border-radius: 4px;
+}
+
+.option:hover {
+  background: var(--bg);
+}
+
+.optionLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}

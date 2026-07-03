@@ -30,7 +30,6 @@ export const createProductRules = [
     .withMessage('Invalid category id'),
 ];
 
-
 export const listProductRules = [
   query('page')
     .optional()

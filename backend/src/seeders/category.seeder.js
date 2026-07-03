@@ -24,4 +24,3 @@ const run = async () => {
 
 run();
 
-

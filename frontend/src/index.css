@@ -1,5 +1,3 @@
-/* Global base styles + a small design-token palette. Component styles
-   live in each component's co-located .module.css. */
 :root {
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --text: #111827;

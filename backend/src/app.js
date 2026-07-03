@@ -10,8 +10,8 @@ import { env } from './config/env.js';
 
 const app = express();
 
-app.use(helmet()); 
-app.use(cors({ origin: env.clientUrl })); 
+app.use(helmet());
+app.use(cors({ origin: env.clientUrl }));
 app.use(apiLimiter);
 
 app.use(express.json());

@@ -1,4 +1,3 @@
-
 import { Category } from './category.model.js';
 
 export const create = (data) => Category.create(data);
